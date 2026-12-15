@@ -5,7 +5,7 @@ import ReorderTable from '@/components/ReorderTable.vue'
 import StockChart from '@/components/StockChart.vue'
 import { useSampleStore } from '@/composables/useSampleStore'
 import { buildSeries, dateFromDaysAgo, metrics, ranges } from '@/utils/chartSeries'
-import { formatDate, formatDollars, formatNumber, formatRate } from '@/utils/format'
+import { formatDate, formatDollars, formatNumber, formatRate, formatUnits } from '@/utils/format'
 
 const ALL_PRODUCTS = 'all'
 
@@ -84,7 +84,7 @@ const advice = computed(() => {
   if (stuckCash > 0) {
     return {
       title: `${formatDollars(stuckCash)} is stuck`,
-      text: `${formatNumber(inStock)} units is ${formatNumber(daysLeft)} days of sales. Don't reorder yet.`,
+      text: `${formatUnits(inStock)} is ${formatNumber(daysLeft)} days of sales. Don't reorder yet.`,
     }
   }
   return {
@@ -240,7 +240,7 @@ function showProduct(id) {
         >
           <div>
             <dt>In stock</dt>
-            <dd>{{ formatNumber(summary.inStock) }} units</dd>
+            <dd>{{ formatUnits(summary.inStock) }}</dd>
           </div>
           <div>
             <dt>Sells</dt>
@@ -261,7 +261,7 @@ function showProduct(id) {
         >
           <div>
             <dt>In stock</dt>
-            <dd>{{ formatNumber(totals.inStock) }} units</dd>
+            <dd>{{ formatUnits(totals.inStock) }}</dd>
           </div>
           <div>
             <dt>Worth, at cost</dt>

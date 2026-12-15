@@ -11,6 +11,7 @@ const wholeNumber = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 })
 export const formatDollars = (amount) => wholeDollars.format(amount)
 export const formatPrice = (amount) => dollarsAndCents.format(amount)
 export const formatNumber = (number) => wholeNumber.format(number)
+export const formatUnits = (units) => `${formatNumber(units)} ${units === 1 ? 'unit' : 'units'}`
 export const formatRate = (unitsPerDay) => `${unitsPerDay.toFixed(1)} a day`
 
 export function formatDaysLeft(product) {
