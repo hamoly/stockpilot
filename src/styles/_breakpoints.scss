@@ -1,0 +1,17 @@
+@use 'sass:map';
+
+$breakpoints: (
+  'tablet': 40rem,
+  'desktop': 64rem,
+);
+
+// Mobile-first media query: @include from('tablet') { ... }
+@mixin from($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Unknown breakpoint "#{$name}". Use one of: #{map.keys($breakpoints)}.';
+  }
+
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}

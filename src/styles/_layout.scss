@@ -1,0 +1,31 @@
+@use 'breakpoints' as *;
+
+$columns: 12;
+
+// Side margins that also centre the content on very wide screens.
+@mixin page-padding {
+  padding-inline: 1.25rem;
+
+  @include from('desktop') {
+    padding-inline: max(3rem, calc(50% - 39.75rem));
+  }
+}
+
+// One column on small screens, twelve on desktop.
+@mixin page-grid {
+  @include page-padding;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+
+  @include from('desktop') {
+    grid-template-columns: repeat($columns, minmax(0, 1fr));
+  }
+}
+
+// How many of the twelve columns an item takes on desktop.
+@mixin span($count, $start: auto) {
+  @include from('desktop') {
+    grid-column: #{$start} / span #{$count};
+  }
+}

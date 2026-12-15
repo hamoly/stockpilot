@@ -1,0 +1,31 @@
+@use 'sass:math';
+
+// Orange is only ever used for money that is stuck in stock.
+$colors: (
+  'ink': #14203a,
+  'steel': #55637a,
+  'line': #c9d1dc,
+  'floor': #edf0f4,
+  'paper': #ffffff,
+  'blue': #17479e,
+  'tint': #dce6f7,
+  'stuck': #f58a1f,
+  'stuck-text': #9a4700,
+);
+
+// Each step is a multiple of 4px, written in rem.
+$space-steps: (1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 18);
+
+:root {
+  @each $name, $value in $colors {
+    --#{$name}: #{$value};
+  }
+
+  @each $step in $space-steps {
+    --space-#{$step}: #{math.div($step, 4)}rem;
+  }
+
+  --radius: 6px;
+  --font-body: 'Barlow', 'Segoe UI', sans-serif;
+  --font-heading: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+}
