@@ -18,3 +18,7 @@ export function formatDaysLeft(product) {
   if (!Number.isFinite(product.daysLeft)) return 'Not selling'
   return `${formatNumber(product.daysLeft)} days left`
 }
+
+const shortDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' })
+
+export const formatDate = (date) => shortDate.format(date)
