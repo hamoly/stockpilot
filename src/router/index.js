@@ -2,6 +2,7 @@ import { createRouter } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 import InventoryView from '@/views/InventoryView.vue'
 import NotFoundView from '@/views/NotFoundView.vue'
+import PlansView from '@/views/PlansView.vue'
 import SuppliersView from '@/views/SuppliersView.vue'
 
 // Pages with a `navLabel` appear in the header, the mobile menu and the footer.
@@ -23,6 +24,12 @@ export const routes = [
     name: 'suppliers',
     component: SuppliersView,
     meta: { title: 'Supplier catalogue | StockPilot', navLabel: 'Suppliers' },
+  },
+  {
+    path: '/plans',
+    name: 'plans',
+    component: PlansView,
+    meta: { title: 'Plans and services | StockPilot', navLabel: 'Plans' },
   },
   {
     path: '/:pathMatch(.*)*',

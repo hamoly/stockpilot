@@ -2,12 +2,14 @@
 import { nextTick, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import SiteLogo from '@/components/SiteLogo.vue'
+import { useCart } from '@/composables/useCart'
 
 defineProps({
   links: { type: Array, required: true },
 })
 
 const route = useRoute()
+const { itemCount } = useCart()
 const isMenuOpen = ref(false)
 const menuButton = ref(null)
 
@@ -33,6 +35,13 @@ async function closeMenu() {
     @keydown.escape="closeMenu"
   >
     <SiteLogo />
+
+    <RouterLink
+      class="site-header__cart"
+      :to="{ path: '/plans', hash: '#cart' }"
+    >
+      Cart ({{ itemCount }})
+    </RouterLink>
 
     <button
       ref="menuButton"
@@ -92,6 +101,28 @@ async function closeMenu() {
   padding-block: var(--space-3);
   border-bottom: 1px solid var(--line);
 
+  &__cart {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-inline-start: auto;
+    padding-inline: var(--space-4);
+    border: 2px solid var(--blue);
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--blue);
+
+    &:hover {
+      background: var(--tint);
+    }
+
+    @include from('desktop') {
+      order: 1;
+      margin-inline-start: var(--space-4);
+    }
+  }
+
   &__toggle {
     display: grid;
     place-items: center;
@@ -133,6 +164,7 @@ async function closeMenu() {
 
     @include from('desktop') {
       position: static;
+      margin-inline-start: auto;
       display: flex;
       flex-direction: row;
       align-items: center;
