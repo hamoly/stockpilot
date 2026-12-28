@@ -17,3 +17,5 @@
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    # A demo with sample data, so search engines leave it out.
+    X-Robots-Tag = "noindex"

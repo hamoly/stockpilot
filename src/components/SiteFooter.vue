@@ -33,6 +33,10 @@ const year = new Date().getFullYear()
     <p class="site-footer__legal">
       © {{ year }} {{ company.name }}
     </p>
+
+    <p class="site-footer__note">
+      Demo site. The store is a sample, and the prices and contact details are examples.
+    </p>
   </footer>
 </template>
 
@@ -84,6 +88,12 @@ const year = new Date().getFullYear()
       justify-content: flex-end;
       align-self: start;
     }
+  }
+
+  &__note {
+    @include span(12);
+    padding-block-start: var(--space-4);
+    border-top: 1px solid var(--steel);
   }
 }
 </style>

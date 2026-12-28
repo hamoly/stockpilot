@@ -2,6 +2,8 @@
 
 A Vue 3 website for an inventory tool for small online stores. It shows what to stock, when to reorder and where money is stuck.
 
+**See it live:** [hamoly-stockpilot.netlify.app](https://hamoly-stockpilot.netlify.app)
+
 ![The StockPilot home page on a computer and on a phone](docs/stockpilot.png)
 
 The store is a sample, the prices and contact details are examples, and checkout isn't connected.
